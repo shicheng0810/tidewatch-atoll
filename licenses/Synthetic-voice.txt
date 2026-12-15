@@ -1,0 +1,26 @@
+Tidewatch Atoll / synthetic speech notice
+
+Pixel is a fictional teaching character. Pixel’s English prompts were written
+for this game and delivered by a synthetic voice. The recordings are generated
+with Kokoro-82M v1.0 using the public af_heart voice style. The standard game
+and the offline Classroom packages play fixed recordings, with timing envelopes
+computed from the delivered audio. They contain no Kokoro model weights.
+
+Kokoro-82M by hexgrad
+https://huggingface.co/hexgrad/Kokoro-82M
+
+ONNX conversion and af_heart style
+https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231
+Model license as published by those repositories
+https://www.apache.org/licenses/LICENSE-2.0
+
+The development setup can also speak a limited set of reviewed sentences using
+a separate local installation of Kokoro. An optional, separately launched adult
+rehearsal uses a synthetic OpenAI Realtime voice. Neither service is part of
+the distributed offline classroom. No real student recording, research voice
+sample, Apple test voice, or voice cloning feature ships in the game.
+
+The two English teacher films pair the actual game audio with scripted
+responses from the am_michael synthetic voice in the same public Kokoro
+ONNX release listed above. The virtual microphone used those recordings
+to operate the game during capture. No real learners were recorded.

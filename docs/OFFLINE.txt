@@ -1,0 +1,52 @@
+TIDEWATCH CLASSROOM   /   0.5.0   /   OFFLINE
+English throughout · One computer, one screen, one microphone · 1 to 10 seats
+
+1   Unzip the whole folder. Keep the files together.
+
+    Apple silicon Mac     Open Tidewatch Classroom.app
+    Windows x64           Open Tidewatch Classroom.cmd
+    Linux                 From a desktop terminal, run ./Tidewatch\ Classroom.sh
+                          Requires Python 3.9 or later. If the archive lost its
+                          executable flags, run this in the extracted folder
+                          chmod +x ./*.sh Tools/pixel-listener*
+
+    Use a trusted copy. This classroom build is for testing. The Windows
+    package is unsigned. The Mac app has a local signature and has not been
+    notarized. Contact the distributor if your system blocks a launch.
+
+2   Keep the launcher open. Wait for the lighthouse and the voice system.
+    Use a desktop browser with WebGL 2 and AudioWorklet, such as a recent
+    Chrome release. The game and speech model run locally. No AI account
+    or model download is needed. Keep the temporary local URL private.
+
+3   An adult chooses 01 Wind Gap and the number of seats. Select Guest to
+    practise. For review after 24 hours, use Group A to D and keep the same
+    seating plan and browser. Try Mic check, then Start check. Wait for green.
+    Say “I choose number two.” When the second line lights up, say “Pause
+    the game.” The check switches the mic off and never changes a score.
+
+    Choose Start voice and allow the mic, or choose Type for text only.
+    Use student speech only when permitted. The teacher can type an answer
+    exactly as a learner gave it. Use English for every turn.
+
+4   Wait for green and speak one at a time. Follow the seat on screen.
+    Try “I choose number two”, “I'm not sure”, “A hint, please”, “Box one”,
+    “Go to the middle” or “Continue”. In the Twin Beacons experiment try
+    “Try ten nights”, then “Try a hundred nights”. Say “Ready” to sail.
+    Compare the first two trips, try a change and explain a new puzzle.
+    Say “Return to port” at the end. Open Reports to check each seat.
+
+5   “Pause” still listens for “Continue”. Choose Mic off to stop listening.
+    During a speech restart, let the same player repeat the phrase on green.
+    A failed recording has no score. If the mic stops after repeated errors,
+    finish by typing. Reloading loses an unfinished island lesson.
+
+    Return to port and close the tab. The local service normally closes
+    within about 90 seconds. In a terminal, Control+C also stops the service.
+
+Use seat numbers. Avoid names and private details. The offline game keeps
+no recordings or verbatim answers. Groups keep up to 12 completed reports
+per seat count in this browser. A Guest report disappears on reload or close.
+A shared mic cannot tell who spoke. Check reasoning with each learner.
+
+For the lesson plan read TEACHER.md. For printing use Tidewatch-classroom.pdf.

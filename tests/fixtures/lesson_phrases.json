@@ -1,0 +1,130 @@
+{
+  "choice": [
+    [
+      [0, "Half glow and half stay dark"],
+      [0, "I think it is a tie"],
+      [0, "Same number"],
+      [1, "More of them stayed dark"],
+      [1, "There were more dark nights"],
+      [1, "Dark more often"],
+      [1, "Dark is more common than glow"],
+      [2, "They glowed more often"],
+      [2, "It lights up most of the time"],
+      [2, "I think more would glow."],
+      [2, "Glowing is more common"]
+    ],
+    [
+      [0, "They glow every night"],
+      [0, "I think it will be ten out of ten"],
+      [1, "Two in ten"],
+      [1, "I think about two times in ten"],
+      [2, "8 out of 10"],
+      [2, "It might glow about eight times in ten"]
+    ],
+    [
+      [0, "I think log A has the most evidence"],
+      [1, "Log B has more nights"],
+      [2, "I choose log C because it has more samples"],
+      [2, "The third book"]
+    ],
+    [
+      [0, "I promise a glow"],
+      [0, "It is definitely going to glow"],
+      [1, "Just use the old records"],
+      [1, "Only the previous winds"],
+      [2, "I would collect more matching records first"],
+      [2, "Get more observations"],
+      [2, "Gather more data for the new wind"],
+      [2, "We should observe nights with this wind"]
+    ]
+  ],
+  "reason": [
+    [
+      [4, "I counted four matching nights"],
+      [4, "I can see four nights with the same wind and sky"],
+      [4, "The wind and sky are the same for four days"]
+    ],
+    [
+      [11, "A prediction isn't a promise"],
+      [11, "You cannot guarantee a glow"],
+      [11, "The next night could be dark"],
+      [11, "It may still not glow"],
+      [11, "It could go either way"],
+      [11, "Either outcome is possible"],
+      [11, "There is a chance of darkness"]
+    ],
+    [
+      [12, "There are not enough examples yet"],
+      [12, "We only tried it twice"],
+      [12, "The sample size was too small"],
+      [12, "The log is tiny"],
+      [12, "Only two nights were recorded"],
+      [12, "One more night changes the result a lot"]
+    ],
+    [
+      [13, "No observations for calm wind"],
+      [14, "No strong wind was recorded"],
+      [14, "Gusty days are missing"],
+      [15, "We haven't seen the icy wind before"],
+      [15, "The ice wind is missing"]
+    ]
+  ],
+  "ambiguous_or_denied": [
+    [
+      "I doubt four matches",
+      "My answer is NOT four",
+      "None of the four matched",
+      "Four nights missed",
+      "four nights are false",
+      "Four nights are not right",
+      "Four nights were different",
+      "not all four nights matched",
+      "we only checked the sky on four nights",
+      "We only check the sky on four nights",
+      "We just checked the wind on four nights",
+      "I only counted the windy nights",
+      "Four nights had the same sky",
+      "Only the wind matches on four nights",
+      "Four days had the right wind"
+    ],
+    [
+      "It could never be dark",
+      "Both cannot be possible",
+      "Both aren't possible",
+      "It may not actually be wrong",
+      "Neither is possible",
+      "There's no chance of darkness",
+      "It is not true that both are possible",
+      "I would never say it could go either way",
+      "It isn't ever wrong",
+      "This could never be dark",
+      "That's not a guarantee I agree with",
+      "either way is wrong",
+      "It cannot go either way"
+    ],
+    [
+      "It isn't just luck",
+      "It wasn't luck",
+      "I don't think it's a small sample",
+      "It is not a tiny group",
+      "The small sample was enough",
+      "It was not a fluke",
+      "I never said it was luck",
+      "It cannot be luck",
+      "We did not only try it twice",
+      "That is not too few examples"
+    ],
+    [
+      "The gusty wind isn't missing",
+      "We don't need any calm days",
+      "We do not lack records of ice",
+      "We have seen strong winds",
+      "All wind records are present",
+      "Ice is not missing",
+      "There is no ice missing",
+      "No gusty records are missing",
+      "We are not missing calm wind",
+      "We have enough records for ice wind"
+    ]
+  ]
+}

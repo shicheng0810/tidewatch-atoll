@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';img-src 'self' file:;media-src 'self' file:;style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none';object-src 'none';base-uri 'none'"
+    />
+    <title>Tidewatch Atoll · Teacher kit</title>
+    <style>
+      :root {
+        --teal: #00675e;
+        --ink: #0a2c43;
+        --deep: #071f35;
+        --foam: #e2f4eb;
+        --sky: #156893;
+        --amber: #ffcf69;
+        --slate: #426274;
+        --line: #c6d9d5;
+        --white: #fffef9;
+        font:
+          16px/1.65 -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        color: var(--ink);
+        background: #eff5f2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      a,
+      button {
+        font: inherit;
+        color: inherit;
+        font-weight: 650;
+      }
+      a {
+        text-underline-offset: 0.24em;
+        text-decoration-thickness: 1px;
+      }
+      button,
+      .button {
+        display: inline-flex;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 17px;
+        border-radius: 12px;
+        cursor: pointer;
+        color: var(--ink);
+        background: var(--white);
+        border: 1px solid #bcd5d3;
+        text-decoration: none;
+      }
+      button:hover,
+      .button:hover {
+        background: #dff5e8;
+        border-color: #6eb4a5;
+      }
+      button[aria-pressed='true'],
+      .button.active {
+        background: var(--teal);
+        color: #fffefa;
+        border-color: var(--teal);
+      }
+      :focus-visible {
+        outline: 3px solid #f39431;
+        outline-offset: 4px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      section {
+        scroll-margin-top: 22px;
+      }
+      header {
+        background: var(--deep);
+        color: white;
+      }
+      .wrapper {
+        max-width: 1250px;
+        margin: auto;
+        padding: 0 clamp(16px, 4vw, 50px);
+      }
+      .row,
+      .nav,
+      .cluster,
+      .row-title {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .nav,
+      .row-title {
+        justify-content: space-between;
+      }
+      .nav {
+        min-height: 68px;
+        padding-block: 12px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 0.88rem;
+        letter-spacing: 0.14em;
+        font-weight: 800;
+      }
+      .brand svg {
+        width: 40px;
+        height: 40px;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        font-size: 0.97rem;
+      }
+      nav a {
+        text-decoration: none;
+      }
+      nav a:hover {
+        color: #6be8d6;
+      }
+      .hero {
+        position: relative;
+        isolation: isolate;
+        min-height: 326px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background: #0b3856;
+      }
+      .hero:before {
+        position: absolute;
+        content: '';
+        background: url('media/sea.jpg') center center / cover no-repeat;
+        inset: 0 -18% 0 20%;
+        z-index: -2;
+      }
+      .hero:after {
+        position: absolute;
+        content: '';
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          #0b324e 0%,
+          #0b324e 21%,
+          #0b324ed6 34%,
+          transparent 53%,
+          transparent 88%,
+          #0b324e24
+        );
+        z-index: -1;
+      }
+      .hero .wrapper {
+        width: 100%;
+        padding-top: 42px;
+        padding-bottom: 40px;
+      }
+      .kicker {
+        font-weight: 720;
+        letter-spacing: 0.18em;
+        font-size: 0.83rem;
+        color: #90ead2;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 5.1vw, 4.6rem);
+        margin: 0.06em 0 0.08em;
+        font-weight: 850;
+        line-height: 1.3;
+        letter-spacing: -0.025em;
+      }
+      .hero p {
+        font-size: 1.05rem;
+        color: #fff9e8;
+        width: min(39%, 420px);
+        text-shadow: 0 1px 4px #092d48;
+      }
+      .hero .row {
+        margin-top: 24px;
+      }
+      .gold {
+        background: var(--amber);
+        border-color: var(--amber);
+      }
+      .gold:hover {
+        background: #ffe4a4;
+      }
+      .hero .clear {
+        color: #fffaf0;
+        border-color: #83b0bc;
+        background: #113951;
+      }
+      .hero .clear:hover {
+        background: #205269;
+      }
+      .tip {
+        background: #fffdf3;
+        padding: 18px 0;
+        border-bottom: 1px solid #d6e0d9;
+      }
+      .tip strong {
+        color: var(--teal);
+        margin-right: 6px;
+      }
+      main {
+        padding-bottom: 24px !important;
+      }
+      h2 {
+        font-size: clamp(1.4rem, 3.1vw, 2rem);
+        letter-spacing: 0.015em;
+        line-height: 1.35;
+      }
+      h3 {
+        font-size: 1.3rem;
+      }
+      .row-title {
+        gap: 10px;
+        margin: 38px 0 18px;
+      }
+      .row-title p {
+        color: var(--slate);
+        font-size: 0.94rem;
+      }
+      .islands {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .islands button {
+        justify-content: start;
+        padding: 14px 16px;
+        text-align: left;
+        gap: 15px;
+        font-size: 1.16rem;
+        border-radius: 17px;
+        box-shadow: 0 3px 0 #082f3c0c;
+      }
+      .islands button b {
+        display: grid;
+        place-items: center;
+        height: 43px;
+        width: 43px;
+        border-radius: 50%;
+        background: #e2f0ea;
+        color: #006760;
+        font-weight: 750;
+        font-size: 1rem;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+      .islands button[aria-pressed='true'] b {
+        background: var(--amber);
+        color: var(--ink);
+      }
+      .islands button small {
+        display: block;
+        font-size: 0.85rem;
+        opacity: 0.88;
+        line-height: 1.3;
+        font-weight: 500;
+      }
+      .panel {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: 0 4px 10px #103f4105;
+      }
+      .station {
+        margin-top: 16px;
+        padding: 23px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.32fr) minmax(320px, 1fr);
+        gap: 28px;
+      }
+      .screen {
+        min-width: 0;
+      }
+      #zoom {
+        cursor: zoom-in;
+        display: block;
+      }
+      #original {
+        float: right;
+        color: #d2f5eb;
+        font-weight: 500;
+      }
+      .tip a,
+      nav a {
+        white-space: nowrap;
+      }
+      #slow {
+        accent-color: var(--teal);
+        width: 17px;
+        height: 17px;
+      }
+      .listenBox {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        font-size: 0.89rem;
+      }
+      .listenBox label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        min-height: 42px;
+        cursor: pointer;
+      }
+      .screen img {
+        border-radius: 14px 14px 0 0;
+        aspect-ratio: 1366/850;
+        background: #0a3146;
+        object-fit: contain;
+      }
+      figcaption {
+        background: #0b304a;
+        color: #fffcf0;
+        border-radius: 0 0 14px 14px;
+        padding: 14px 17px;
+        font-size: 0.96rem;
+      }
+      figcaption b {
+        display: block;
+        color: #7ce3cf;
+        font-size: 0.85rem;
+        margin-bottom: 3px;
+      }
+      aside {
+        align-self: center;
+      }
+      aside .kicker {
+        color: var(--teal);
+      }
+      aside h3 {
+        line-height: 1.42;
+        font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+        margin: 8px 0 10px;
+      }
+      #idea {
+        color: var(--slate);
+        line-height: 1.65;
+      }
+      #experiments {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin: 16px 0 14px;
+      }
+      #experiments button {
+        padding: 8px 12px;
+        font-size: 0.96rem;
+      }
+      #experiments i {
+        display: inline-block;
+        font-size: 0.84em;
+        font-style: normal;
+      }
+      #listen {
+        display: inline-flex;
+        color: var(--teal);
+        font-weight: 720;
+        background: #e0f2ea;
+        border: 0;
+        min-height: 38px;
+        padding: 6px 13px;
+        font-size: 0.93rem;
+        border-radius: 19px;
+      }
+      #listen:hover {
+        background: #cbe6da;
+      }
+      #guide {
+        margin: 15px 0 16px;
+        padding: 12px 15px;
+        background: #fff3d4;
+        border-radius: 10px;
+        font-size: 0.98rem;
+      }
+      #guide b {
+        color: #7b5013;
+        display: block;
+        margin-bottom: 3px;
+      }
+      .cluster {
+        gap: 8px 20px;
+      }
+      .cluster a {
+        color: #095e66;
+        font-size: 0.95rem;
+      }
+      #pace {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 11px;
+        counter-reset: part;
+      }
+      #pace article {
+        position: relative;
+        padding: 18px 17px;
+        border-radius: 14px;
+        counter-increment: part;
+        min-width: 0;
+      }
+      #pace article:before {
+        content: '0' counter(part);
+        position: absolute;
+        top: 14px;
+        right: 16px;
+        color: #bdd4cc;
+        font-size: 1.25rem;
+        font-weight: 750;
+      }
+      #pace b {
+        color: var(--teal);
+        font-size: 0.94rem;
+      }
+      #pace h3 {
+        margin: 5px 0;
+        font-size: 1.11rem;
+      }
+      #pace p {
+        font-size: 0.94rem;
+        color: var(--slate);
+      }
+      .plan {
+        margin-top: 18px;
+        color: var(--slate);
+      }
+      .watch {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(285px, 0.8fr);
+        border-radius: 20px;
+        overflow: hidden;
+        background: var(--deep);
+        color: #fffaf0;
+      }
+      #playerBlock {
+        align-self: center;
+        min-width: 0;
+      }
+      #lines {
+        display: grid;
+        text-align: center;
+        align-content: center;
+        gap: 2px;
+        line-height: 1.4;
+        min-height: 86px;
+        padding: 6px 14px;
+        color: #fffcf1;
+        background: #103852;
+      }
+      #en {
+        font-size: 1.06rem;
+      }
+      .caption-select {
+        font-size: 0.95rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 15px;
+        align-items: center;
+      }
+      select {
+        border-radius: 10px;
+        background: #164057;
+        border: 1px solid #548399;
+        padding: 8px 9px;
+        color: white;
+        font: inherit;
+      }
+      #chapters {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 15px 0 0;
+      }
+      #chapters button {
+        font-size: 0.95rem;
+        font-weight: 550;
+        min-height: 40px;
+        padding: 6px 12px;
+      }
+      #chapters button[aria-current='true'] {
+        color: #00594d;
+        background: #ddf4eb;
+        border-color: #469e8f;
+      }
+      #chapters time {
+        font-variant-numeric: tabular-nums;
+        font-size: 0.84rem;
+        color: #34687b;
+      }
+      @media (max-width: 620px) {
+        #lines {
+          min-height: 146px;
+        }
+        #chapters button {
+          padding: 6px 9px;
+        }
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: var(--deep);
+        align-self: center;
+      }
+      .notes {
+        padding: 24px;
+        align-self: center;
+      }
+      .notes p {
+        color: #d7e9ee;
+        margin: 5px 0 18px;
+      }
+      .notes a {
+        display: block;
+        margin-top: 12px;
+        font-size: 0.95rem;
+        color: #95ead4;
+      }
+      .notes button {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        border-color: #366077;
+        background: #163b51;
+        color: white;
+        margin-top: 7px;
+      }
+      .notes button:hover {
+        background: #275773;
+      }
+      .notes button[aria-pressed='true'] {
+        background: var(--amber);
+        color: var(--ink);
+      }
+      .notes button i {
+        font-style: normal;
+        font-weight: 500;
+      }
+      .duo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .duo article {
+        padding: 22px;
+      }
+      .duo p {
+        margin: 6px 0 9px;
+        color: var(--slate);
+      }
+      .duo strong {
+        color: var(--teal);
+      }
+      footer {
+        padding: 22px 0;
+        background: #dfece6;
+        color: var(--slate);
+        font-size: 0.94rem;
+      }
+      footer a {
+        margin-left: 8px;
+        color: var(--teal);
+      }
+      @media (min-width: 1750px) {
+        .hero:before {
+          left: 26%;
+          right: 0;
+        }
+        .hero:after {
+          background: linear-gradient(90deg, #0b324e 0 28%, transparent 55%);
+        }
+      }
+      @media (max-width: 1040px) {
+        .hero:before {
+          left: 15%;
+          right: -17%;
+        }
+        .hero p {
+          width: 45%;
+        }
+        .station {
+          gap: 22px;
+          padding: 18px;
+          grid-template-columns: 1.25fr 1fr;
+        }
+        .islands button {
+          padding: 10px;
+          font-size: 1.07rem;
+          gap: 9px;
+        }
+        .islands button b {
+          height: 36px;
+          width: 36px;
+        }
+        .islands button small {
+          font-size: 0.8rem;
+        }
+        #pace {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .screen {
+          align-self: center;
+        }
+        .notes {
+          padding: 16px;
+        }
+      }
+      @media (max-width: 815px) {
+        .hero:before {
+          left: 3%;
+          right: -38%;
+        }
+        .hero p {
+          width: 48%;
+        }
+        .nav {
+          justify-content: center;
+        }
+        .nav .brand {
+          margin-right: auto;
+        }
+        nav {
+          gap: 15px;
+          font-size: 0.88rem;
+        }
+        .station {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .station aside {
+          grid-row: 1;
+        }
+        .islands {
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .watch,
+        .duo {
+          grid-template-columns: 1fr;
+        }
+        .notes {
+          padding: 20px;
+        }
+        .row-title {
+          margin-top: 28px;
+        }
+      }
+      @media (max-width: 620px) {
+        .nav .brand {
+          font-size: 0.78rem;
+        }
+        .nav {
+          gap: 7px;
+        }
+        nav {
+          width: 100%;
+          justify-content: space-between;
+          font-size: 0.9rem;
+        }
+        .hero {
+          min-height: 0;
+          padding: 0 0 36vw;
+        }
+        .hero p {
+          width: 100%;
+        }
+        .hero:before {
+          background-position: center bottom;
+          left: -30%;
+          right: -30%;
+          top: auto;
+          height: 51vw;
+        }
+        .hero:after {
+          background: linear-gradient(0deg, transparent 0 31vw, #0b324e 50vw);
+        }
+        .hero .wrapper {
+          padding-top: 24px;
+          padding-bottom: 15px;
+        }
+        .hero .row {
+          gap: 8px;
+          margin-top: 15px;
+        }
+        .hero .button {
+          padding: 8px 12px;
+        }
+        .tip {
+          padding: 13px 0;
+          font-size: 0.96rem;
+        }
+        #pace {
+          grid-template-columns: 1fr 1fr;
+        }
+        .islands button {
+          font-size: 1.02rem;
+        }
+        .station {
+          padding: 14px;
+        }
+        .row-title h2 {
+          width: 100%;
+        }
+        .duo article {
+          padding: 16px;
+        }
+        .screen figcaption {
+          font-size: 0.92rem;
+        }
+        .notes p {
+          font-size: 0.96rem;
+        }
+      }
+      @media (max-width: 365px) {
+        :root {
+          font-size: 14px;
+        }
+        #pace {
+          grid-template-columns: 1fr;
+        }
+        .islands button {
+          padding: 7px 5px;
+          gap: 5px;
+        }
+        .islands button b {
+          width: 30px;
+          height: 30px;
+        }
+        nav {
+          gap: 8px;
+        }
+        .hero .button {
+          padding: 8px 9px;
+        }
+      }
+      @media print {
+        .hero,
+        .nav,
+        video,
+        button,
+        #pace article:before,
+        .watch,
+        footer,
+        #chapters,
+        #film {
+          display: none;
+        }
+        .station,
+        .duo,
+        #pace {
+          display: block;
+        }
+        .panel {
+          break-inside: avoid;
+          box-shadow: none;
+          border: 0;
+        }
+        .screen {
+          width: 85%;
+          margin: auto;
+        }
+        #pace article {
+          padding: 6px 0;
+        }
+        .islands {
+          display: none;
+        }
+        * {
+          background: white !important;
+          color: #132935 !important;
+        }
+        .row-title {
+          margin: 10px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="top">
+      <div class="wrapper nav">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 50 50">
+            <circle cx="25" cy="25" r="24" fill="#15435c" />
+            <path d="M26 6v5l13 13H11Z" fill="#ffc954" />
+            <path d="M24 9 12 25h12Z" fill="#fff3cf" />
+            <path d="M8 28h34l-6 9H16Z" fill="#f47d5e" />
+            <path
+              d="M9 38q6-3 12 0t11 0 10-1"
+              stroke="#6ce6cf"
+              stroke-width="3.4"
+              stroke-linecap="round"
+              fill="none"
+            /></svg
+          >TIDEWATCH ATOLL / TEACHER KIT
+        </div>
+        <nav aria-label="Lesson tools">
+          <a href="#try">Islands</a><a href="#class">Plan</a><a href="#film">Watch</a
+          ><a href="Tidewatch-review.html" target="_blank" rel="noopener">Review ↗</a>
+        </nav>
+      </div>
+      <div class="hero">
+        <div class="wrapper">
+          <div class="kicker">Episode 3 / Learning from examples</div>
+          <h1>Tidewatch Atoll</h1>
+          <p>
+            The lighthouse is low on oil. Three trips remain.<br />With a storm ahead, how much will you
+            carry?
+          </p>
+          <div class="row">
+            <a class="button gold" href="#film">▶ Watch the lesson</a
+            ><a class="button clear" href="manual.html" target="_blank" rel="noopener">Teacher guide ↗</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="tip">
+      <div class="wrapper">
+        <strong>First visit?</strong> In the offline game, choose 01 Wind Gap, Guest and one seat. An adult
+        can run Mic check at port. Wait for the green light, then answer in English. This guide never opens
+        the microphone.
+        <a href="OFFLINE.txt" target="_blank" rel="noopener">Setup ↗</a>
+      </div>
+    </div>
+    <main class="wrapper">
+      <section id="try">
+        <div class="row-title">
+          <h2>One island, one goal</h2>
+          <p>Choose a command to see the game and hear Pixel’s recorded voice.</p>
+        </div>
+        <div id="islands" class="islands" role="group" aria-label="Choose a learning goal"></div>
+        <article class="panel station">
+          <figure class="screen">
+            <a
+              id="zoom"
+              target="_blank"
+              rel="noopener"
+              href="media/wind-0.png"
+              aria-label="Open full-size experiment"
+              ><img alt="Wind Gap experiment" id="shot" src="media/wind-0.png"
+            /></a>
+            <figcaption>
+              <a id="original" href="media/wind-0.png" target="_blank" rel="noopener">Full size ↗</a
+              ><b>PIXEL / IN THE GAME</b><span id="quote" lang="en"></span>
+            </figcaption>
+          </figure>
+          <aside>
+            <div class="kicker" id="sub"></div>
+            <h3 id="goal"></h3>
+            <p id="idea"></p>
+            <div id="experiments" role="group" aria-label="Try a player command"></div>
+            <div class="listenBox">
+              <button id="listen">▶ Hear Pixel</button
+              ><label><input type="checkbox" id="slow" />Slow 0.8×</label>
+            </div>
+            <audio id="voice" preload="none"></audio>
+            <span id="heard" role="status"></span>
+            <p id="guide"><b>Check understanding</b><span id="understand"></span></p>
+            <div class="cluster">
+              <a id="strip" href="Tidewatch-classroom.pdf#page=7" target="_blank" rel="noopener"
+                >Paper tasks ↗</a
+              ><a id="review" href="Tidewatch-review.html" target="_blank" rel="noopener"
+                >Review this island ↗</a
+              >
+            </div>
+          </aside>
+        </article>
+      </section>
+      <section id="class">
+        <div class="row-title">
+          <h2>Time to explain</h2>
+          <p>Allow about 35 minutes for five. Adjust to the answers you hear.</p>
+        </div>
+        <div id="pace">
+          <article class="panel">
+            <b>3 min</b>
+            <h3>Predict</h3>
+            <p>Everyone decides privately. Save a question you want to come back to.</p>
+          </article>
+          <article class="panel">
+            <b>12 min</b>
+            <h3>Sail three times</h3>
+            <p>Change one thing. After trip two, one player compares the trips and another explains.</p>
+          </article>
+          <article class="panel">
+            <b>8 min</b>
+            <h3>A fresh puzzle</h3>
+            <p>Each player meets a new creature. Even after a good choice, listen for the reason.</p>
+          </article>
+          <article class="panel">
+            <b>5 min</b>
+            <h3>Try again</h3>
+            <p>Give an example and a fresh problem if needed. Keep the first result.</p>
+          </article>
+          <article class="panel">
+            <b>7 min</b>
+            <h3>Teach a partner</h3>
+            <p>Try an example from everyday life. Say “Return to port” and check Reports.</p>
+          </article>
+        </div>
+        <p class="plan">
+          <strong>Have 45 minutes?</strong> Use five minutes at each end for paper tasks. Odd seats start with
+          A and finish with B. Reverse that order for even seats. Try C at least a day later. Collect
+          responses before discussing.
+          <a href="plan.html#time" target="_blank" rel="noopener">See the 75-minute plan ↗</a>
+        </p>
+      </section>
+      <section id="film">
+        <div class="row-title">
+          <h2>“It will definitely glow.”</h2>
+          <p>Follow a detour, an experiment and a second try at Twin Beacons.</p>
+        </div>
+        <div class="watch">
+          <div id="playerBlock">
+            <video
+              id="demo"
+              controls
+              preload="metadata"
+              playsinline
+              poster="media/poster.jpg"
+              src="media/Tidewatch-lesson-preview.mp4"
+            ></video>
+            <div id="lines" aria-label="English captions for Pixel and the player">
+              <span lang="en" id="en"></span>
+            </div>
+          </div>
+          <div class="notes">
+            <div class="kicker">GAMEPLAY / ONE SEAT</div>
+            <h3>What changes over a hundred nights?</h3>
+            <p>
+              At 30% the light glowed on 1 of 10 nights, then 34 of 100. Both voices are synthetic. The player
+              follows a script.
+            </p>
+            <button aria-pressed="true" id="preview">Highlights<i>2m 15s</i></button>
+            <button aria-pressed="false" id="full">Full lesson<i>4m 23s</i></button>
+            <label class="caption-select" for="cc"
+              >Captions<select id="cc">
+                <option value="en">English</option>
+                <option value="none">Off</option>
+              </select></label
+            >
+            <a id="player" href="media/Tidewatch-lesson-preview.mp4" target="_blank" rel="noopener"
+              >Open this video ↗</a
+            >
+          </div>
+        </div>
+        <div id="chapters" role="group" aria-label="Jump to a scene"></div>
+      </section>
+      <section id="after">
+        <div class="row-title"><h2>What will they remember?</h2></div>
+        <div class="duo">
+          <article class="panel">
+            <h3>Compare the game with a new task</h3>
+            <p>
+              Right choice, shaky reason? Ask “What evidence led you there?” Compare the same seats using the
+              lesson CSV. Keep first tries and retries separate. Save your observations as JSON.
+            </p>
+            <a href="Tidewatch-review.html" target="_blank" rel="noopener">Record three checks ↗</a>
+          </article>
+          <article class="panel">
+            <h3>When a word gets in the way</h3>
+            <p>
+              Ask “What does likely mean?” or “Give me an example.” Players can also type, write an answer or
+              ask a teacher to relay it. <strong>A speech error tells us little about understanding.</strong>
+            </p>
+            <a href="words.html" target="_blank" rel="noopener">Listen to 34 classroom words ↗</a><br />
+            <a href="manual.html#speech" target="_blank" rel="noopener">Phrases and mic help ↗</a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrapper">
+        Tidewatch Atoll · Offline teacher kit · Version <span id="version"></span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+    <script id="kit" type="application/json">
+      { "placeholder": true }
+    </script>
+    <script>
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const kit = JSON.parse($('kit').textContent);
+      const units = [
+        [
+          'Wind Gap',
+          'Match two clues',
+          'Wind Gap',
+          'Which nights belong together?',
+          'Ask a player to circle the nights with matching wind and sky and explain one exclusion.',
+          ['Sky only', 'Both clues'],
+        ],
+        [
+          'Twin Beacons',
+          'Read a forecast',
+          'Twin Beacons',
+          'Does 30% mean exactly three glows in ten nights?',
+          'Give the class a bag of green and blue balls. Ask for a likely total and what might come out first.',
+          ['Try ten nights', 'Try a hundred nights'],
+        ],
+        [
+          'Sun Shoal',
+          'Compare sample sizes',
+          'Sun Shoal',
+          'Would you trust a perfect record of just two tries?',
+          'Listen for why two wins might be luck. What would another trial under the same conditions tell us?',
+          ['Add a dark night', 'Add a glow'],
+        ],
+        [
+          'Ice Reach',
+          'Find a missing clue',
+          'Ice Reach',
+          'There are no icy winds in the log. What would help?',
+          'Move a toy car to a new surface. Which measurements need to be taken again? What should stay the same?',
+          ['Old wind', 'Missing wind'],
+        ],
+      ];
+      const steps = [
+        [
+          'Keep every night with the same sky. Which of those nights had the wrong wind?',
+          'Use both clues. Count the nights again. Why are there fewer matches?',
+        ],
+        [
+          'Note the forecast, then count the stars. Would a second try give you the same total?',
+          'Keep the forecast and try ten groups of ten nights. Compare the shares. What about tomorrow?',
+        ],
+        [
+          'Each log gains one dark night. Which percentage falls the most?',
+          'Now add a glow to each log. How does the size of the original log affect the change?',
+        ],
+        [
+          'Keep the sky fixed and add another familiar wind. Have we filled the gap yet?',
+          'Change to the missing wind and count the matches. Is one observation enough?',
+        ],
+      ];
+      const milestones = kit.chapters;
+      let unit = 0,
+        current = 'preview';
+      function changeTrack(id) {
+        current = id;
+        const chapters = $('chapters');
+        chapters.replaceChildren();
+        for (const [t, label] of milestones[id]) {
+          const b = document.createElement('button'),
+            time = document.createElement('time');
+          time.textContent = Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+          b.append(time, label);
+          b.onclick = () => {
+            stop();
+            demo.currentTime = t;
+            demo.play().catch(() => {});
+          };
+          chapters.append(b);
+        }
+        updateCaptions();
+      }
+      function updateCaptions() {
+        const t = demo.currentTime;
+        const choice = $('cc').value;
+        const row = kit.captions[current].find(([a, b]) => t >= a && t < b);
+        const mark = milestones[current].findLastIndex(([a]) => a <= t);
+        [...$('chapters').children].forEach((node, i) => {
+          const active = i === mark ? 'true' : 'false';
+          if (node.getAttribute('aria-current') !== active) node.setAttribute('aria-current', active);
+        });
+        $('lines').hidden = choice === 'none';
+        const words = row && choice === 'en' ? row[2] : '';
+        if ($('en').textContent !== words) $('en').textContent = words;
+      }
+      const voice = $('voice'),
+        demo = $('demo'),
+        listen = $('listen');
+      $('version').textContent = kit.version;
+      function stop() {
+        voice.pause();
+        listen.textContent = '▶ Hear Pixel';
+        $('heard').textContent = '';
+      }
+      function stage(j) {
+        stop();
+        const item = kit.islands[unit];
+        const name = item.key + '-' + j;
+        $('shot').src = 'media/' + name + '.png';
+        $('shot').alt = units[unit][0] + ' after the player says “' + units[unit][5][j] + '”';
+        $('quote').textContent = item.words[j];
+        $('zoom').href = $('original').href = $('shot').src;
+        $('idea').textContent = steps[unit][j];
+        voice.src = 'media/' + name + '.m4a';
+        [...$('experiments').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === j)));
+      }
+      function island(i) {
+        unit = i;
+        const data = units[i];
+        $('sub').textContent = '0' + (i + 1) + '  /  ' + data[2].toUpperCase();
+        $('goal').textContent = data[3];
+        $('understand').textContent = data[4];
+        $('review').href = 'Tidewatch-review.html#island-' + (i + 1);
+        $('experiments').replaceChildren();
+        data[5].forEach((words, j) => {
+          const b = document.createElement('button');
+          b.textContent = '“' + words + '”';
+          b.onclick = () => stage(j);
+          $('experiments').append(b);
+        });
+        [...$('islands').children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+        stage(0);
+      }
+      units.forEach(([title, skill], i) => {
+        const b = document.createElement('button');
+        const n = document.createElement('b');
+        n.textContent = '0' + (i + 1);
+        const text = document.createElement('span');
+        text.textContent = title;
+        const small = document.createElement('small');
+        small.textContent = skill;
+        text.append(small);
+        b.append(n, text);
+        b.onclick = () => island(i);
+        $('islands').append(b);
+      });
+      function rate() {
+        voice.playbackRate = $('slow').checked ? 0.8 : 1;
+      }
+      $('slow').onchange = rate;
+      listen.onclick = async () => {
+        if (!voice.paused) {
+          stop();
+          return;
+        }
+        demo.pause();
+        voice.currentTime = 0;
+        rate();
+        try {
+          await voice.play();
+          listen.textContent = 'Ⅱ Stop';
+        } catch {
+          $('heard').textContent = 'Use the transcript below the picture.';
+        }
+      };
+      voice.onloadedmetadata = rate;
+      voice.onended = stop;
+      demo.onplay = stop;
+      demo.onplaying = stop;
+      $('cc').onchange = updateCaptions;
+      for (const name of ['timeupdate', 'seeked', 'emptied', 'loadedmetadata', 'ended'])
+        demo.addEventListener(name, updateCaptions);
+      for (const id of ['preview', 'full']) {
+        $(id).onclick = () => {
+          const short = id === 'preview';
+          stop();
+          $('preview').setAttribute('aria-pressed', String(short));
+          $('full').setAttribute('aria-pressed', String(!short));
+          if (demo.getAttribute('src') !== kit.movies[id]) {
+            demo.pause();
+            demo.src = kit.movies[id];
+            changeTrack(id);
+            demo.load();
+          }
+          $('player').href = kit.movies[id];
+          demo.play().catch(() => {});
+        };
+      }
+      island(0);
+      changeTrack('preview');
+    </script>
+  </body>
+</html>

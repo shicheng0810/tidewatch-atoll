@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Tidewatch Atoll · Playtest $VERSION</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --navy: #092940;
+        --sea: #05645f;
+        --paper: #fafaf3;
+        --foam: #e6f1ea;
+        --orange: #ffcb5d;
+        --muted: #486273;
+        --line: #cedfd9;
+        color: var(--navy);
+        background: var(--paper);
+        font:
+          16px/1.65 system-ui,
+          -apple-system,
+          sans-serif;
+        font-synthesis: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      figure,
+      ol,
+      ul,
+      fieldset,
+      legend {
+        margin: 0;
+        padding: 0;
+      }
+      a {
+        color: var(--sea);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.23em;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      :focus-visible {
+        outline: 3px solid #b43b13;
+        outline-offset: 4px;
+      }
+      header :focus-visible {
+        outline-color: var(--orange);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .wrap {
+        width: min(1120px, 91%);
+        margin-inline: auto;
+      }
+      body {
+        padding-bottom: 24px;
+      }
+      header {
+        color: #fff;
+        background: var(--navy);
+      }
+      .nav,
+      .brand,
+      .actions,
+      .tag,
+      .pair,
+      .heading,
+      .row,
+      footer {
+        display: flex;
+        align-items: center;
+      }
+      .nav,
+      footer,
+      .heading {
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .nav {
+        min-height: 66px;
+        padding: 8px 0;
+      }
+      .brand {
+        gap: 12px;
+        letter-spacing: 0.06em;
+        font-weight: 800;
+        font-size: 15px;
+      }
+      .brand svg {
+        width: 36px;
+        height: 36px;
+        color: var(--orange);
+      }
+      .tag {
+        color: #bde3dc;
+        font-size: 0.85rem;
+        gap: 9px;
+        letter-spacing: 0.08em;
+      }
+      .tag b {
+        color: var(--orange);
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+      }
+      .banner {
+        background-color: #092940;
+        background-image:
+          linear-gradient(to right, #092940 23%, #092940d8 35%, #09294047 50%, #09294000 62%),
+          url('showcase/art/library-hero.png');
+        background-size:
+          100% 100%,
+          auto 101%;
+        background-repeat: no-repeat;
+        background-position:
+          center,
+          calc(50% + clamp(128px, 17vw, 226px)) center;
+        min-height: clamp(340px, 31vw, 446px);
+        position: relative;
+        display: flex;
+        align-items: center;
+        max-width: 1480px;
+        margin: auto;
+      }
+      .heading-text {
+        padding: 34px 0 52px;
+        max-width: min(460px, 52%);
+      }
+      .kicker {
+        font-size: 0.81rem;
+        font-weight: 750;
+        color: var(--sea);
+        letter-spacing: 0.12em;
+      }
+      .heading-text .kicker {
+        color: #7fe6d9;
+        letter-spacing: 0.17em;
+      }
+      h1 {
+        font-size: clamp(2.2rem, 4.35vw, 3.76rem);
+        letter-spacing: -0.036em;
+        line-height: 1.15;
+        margin: 0.14em 0 0.21em;
+        font-weight: 900;
+      }
+      .heading-text p {
+        font-size: clamp(1rem, 1.43vw, 1.24rem);
+        line-height: 1.75;
+        color: #fffdf1;
+      }
+      .actions {
+        margin-top: 1.35rem;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .actions a,
+      .button {
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        border-radius: 9px;
+        padding: 0.7rem 1rem;
+        gap: 11px;
+      }
+      .actions a:first-child {
+        background: var(--orange);
+        color: var(--navy);
+        box-shadow: 0 3px 0 #c7812e;
+      }
+      .actions a:last-child {
+        color: #fff;
+        padding: 0.62rem 0;
+        text-decoration: underline;
+      }
+      .actions a:hover,
+      .button:hover {
+        text-decoration: underline;
+      }
+      .play {
+        font-size: 0.8em;
+      }
+      .steps {
+        background: var(--foam);
+        border-bottom: 1px solid var(--line);
+      }
+      .row {
+        gap: 26px;
+        padding: 26px 0 28px;
+        align-items: stretch;
+      }
+      h2 {
+        font-size: clamp(1.42rem, 2.75vw, 1.92rem);
+        line-height: 1.32;
+        font-weight: 800;
+      }
+      .row h2 {
+        font-size: 1.25rem;
+        margin-bottom: 6px;
+      }
+      .local {
+        flex: none;
+        min-width: 154px;
+        border-right: 1px solid #b0ccc5;
+        padding: 3px 24px 3px 0;
+      }
+      .local a {
+        font-weight: 650;
+        font-size: 0.88rem;
+      }
+      ol {
+        display: grid;
+        grid-template-columns: 1.08fr 1fr 1fr;
+        gap: 25px;
+        list-style: none;
+      }
+      li {
+        display: grid;
+        align-items: start;
+        gap: 11px;
+        grid-template-columns: auto 1fr;
+      }
+      .num {
+        display: grid;
+        place-items: center;
+        background: var(--sea);
+        color: white;
+        width: 1.68rem;
+        height: 1.68rem;
+        font-size: 0.87rem;
+        font-weight: 750;
+        border-radius: 50%;
+      }
+      li b {
+        display: block;
+      }
+      li p,
+      .small,
+      .note {
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.68;
+      }
+      li p {
+        margin-top: 4px;
+        overflow-wrap: anywhere;
+      }
+      section {
+        margin-top: 48px;
+      }
+      .heading {
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .heading p {
+        margin-top: 6px;
+      }
+      .heading a,
+      summary {
+        font-size: 0.9rem;
+        font-weight: 650;
+      }
+      fieldset {
+        border: 0;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      legend {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      label {
+        cursor: pointer;
+        position: relative;
+        text-align: center;
+      }
+      label input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        margin: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+      }
+      label span {
+        display: block;
+        background: transparent;
+        border: 1px solid #adc4be;
+        border-radius: 50px;
+        font-weight: 620;
+        font-size: 0.955rem;
+        padding: 8px 18px;
+        min-width: 134px;
+      }
+      label:hover span {
+        border-color: var(--sea);
+      }
+      label input:focus-visible + span {
+        outline: 3px solid #b43b13;
+        outline-offset: 3px;
+      }
+      label input:checked + span {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: white;
+      }
+      .packages {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+      .card {
+        background: white;
+        display: grid;
+        gap: 8px;
+        grid-template-columns: 1fr;
+        min-width: 0;
+        grid-template-rows: auto 1fr;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+      }
+      .inner {
+        padding: 18px 24px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+      }
+      .card figure {
+        background: var(--foam);
+      }
+      .card figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+        background: var(--navy);
+      }
+      figcaption {
+        text-align: center;
+        color: var(--sea);
+        padding: 6px 10px;
+        font-size: 0.82rem;
+        font-weight: 650;
+      }
+      h3 {
+        font-size: 1.28rem;
+        font-weight: 750;
+        line-height: 1.4;
+        margin-bottom: 6px;
+      }
+      .inner p {
+        margin-bottom: 14px;
+        color: var(--muted);
+      }
+      .button {
+        background: var(--sea);
+        color: white;
+        justify-content: center;
+        gap: 14px;
+        line-height: 1.3;
+      }
+      .inner .button {
+        margin-top: auto;
+      }
+      .button .weight {
+        font-size: 0.85rem;
+        color: #d8faf4;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      details {
+        width: 100%;
+        margin-top: 15px;
+        color: var(--muted);
+      }
+      summary {
+        cursor: pointer;
+      }
+      summary:hover {
+        text-decoration: underline;
+      }
+      code {
+        display: block;
+        font-size: 0.84rem;
+        overflow-wrap: anywhere;
+        line-height: 1.5;
+        margin-top: 6px;
+        user-select: all;
+      }
+      .note {
+        padding: 14px 2px 0;
+      }
+      #detail {
+        font-weight: 700;
+        color: var(--navy);
+      }
+      .resources {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 28px;
+      }
+      .pair {
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 0;
+      }
+      .pair + .pair {
+        border-top: 1px solid var(--line);
+      }
+      .pair p {
+        max-width: 29em;
+      }
+      .pair .button {
+        font-size: 0.9rem;
+        padding: 0.64rem 0.86rem;
+        flex-direction: column;
+        gap: 4px;
+        flex: none;
+      }
+      .pair h3 {
+        font-size: 1.04rem;
+        margin-bottom: 4px;
+      }
+      .pair .button .weight {
+        font-size: 0.76rem;
+      }
+      .box {
+        background: var(--navy);
+        color: white;
+        border-radius: 16px;
+        padding: clamp(20px, 3vw, 36px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .box h2 {
+        margin: 6px 0 12px;
+      }
+      .box p {
+        color: #d9f2ed;
+        max-width: 29em;
+      }
+      .box .kicker {
+        color: #84e8d6;
+      }
+      .box .links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        margin-top: 20px;
+      }
+      .box a {
+        color: var(--orange);
+        font-weight: 700;
+      }
+      .box :focus-visible {
+        outline-color: white;
+      }
+      footer {
+        margin-top: 38px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        flex-wrap: wrap;
+      }
+      footer a {
+        font-weight: 650;
+      }
+      @media (min-width: 1480px) {
+        .banner:before {
+          content: '';
+          position: absolute;
+          width: 16%;
+          right: 0;
+          inset-block: 0;
+          background: linear-gradient(to right, transparent, var(--navy));
+          pointer-events: none;
+        }
+      }
+      @media (max-width: 970px) {
+        .row {
+          display: block;
+        }
+        .local {
+          display: flex;
+          align-items: baseline;
+          gap: 24px;
+          border: 0;
+          padding: 0 0 13px;
+        }
+        .heading-text {
+          max-width: 56%;
+        }
+        .banner {
+          background-position:
+            center,
+            calc(50% + 21vw) center;
+        }
+        .actions {
+          gap: 12px;
+        }
+        .actions a {
+          font-size: 0.93rem;
+        }
+        ol {
+          gap: 14px;
+        }
+        .inner {
+          padding: 14px 18px 20px;
+        }
+        .resources {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 760px) {
+        .banner {
+          background-image:
+            linear-gradient(to right, #092940 0%, #092940d9 22%, #0929409a 46%, transparent 72%),
+            url('showcase/art/library-hero.png');
+        }
+        .heading-text {
+          max-width: 65%;
+        }
+        li {
+          gap: 8px;
+        }
+        .button {
+          flex-wrap: wrap;
+          gap: 6px 12px;
+        }
+        fieldset {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+        label span {
+          min-width: 0;
+          padding: 9px 4px;
+          font-size: 0.88rem;
+        }
+        .packages {
+          gap: 14px;
+        }
+        .inner p {
+          font-size: 0.91rem;
+        }
+      }
+      @media (max-width: 640px) {
+        .nav {
+          min-height: 56px;
+          gap: 6px;
+        }
+        .brand {
+          font-size: 13px;
+          gap: 8px;
+        }
+        .brand svg {
+          width: 29px;
+          height: 29px;
+        }
+        .tag {
+          letter-spacing: 0;
+          font-size: 0.8rem;
+          gap: 5px;
+        }
+        .banner {
+          display: block;
+          padding-top: 48vw;
+          min-height: 0;
+          background-image:
+            linear-gradient(to top, var(--navy), transparent 29%), url('showcase/art/library-hero.png');
+          background-position:
+            50% top,
+            50% top;
+          background-size:
+            100% 51vw,
+            auto 51vw;
+        }
+        .heading-text {
+          max-width: none;
+          padding: 0 0 30px;
+        }
+        .heading-text p {
+          font-size: 1rem;
+        }
+        .actions {
+          margin-top: 16px;
+          gap: 16px;
+        }
+        .actions a {
+          font-size: 0.93rem;
+          padding: 0.66rem 0.76rem;
+        }
+        h1 {
+          font-size: 2.67rem;
+        }
+        .row {
+          padding: 20px 0 22px;
+        }
+        .local {
+          gap: 8px 15px;
+          flex-wrap: wrap;
+        }
+        .local h2 {
+          font-size: 1.12rem;
+        }
+        ol,
+        .packages {
+          grid-template-columns: 1fr;
+        }
+        li {
+          gap: 11px;
+        }
+        li p {
+          margin-top: 2px;
+        }
+        section {
+          margin-top: 32px;
+        }
+        .heading {
+          gap: 10px;
+          margin-bottom: 16px;
+        }
+
+        .button {
+          font-size: 0.95rem;
+        }
+        .resources {
+          gap: 10px;
+        }
+        footer {
+          margin-top: 22px;
+        }
+      }
+      @media (max-width: 380px) {
+        .brand {
+          font-size: 12px;
+          letter-spacing: 0.02em;
+        }
+        .tag {
+          font-size: 0.72rem;
+        }
+        .actions {
+          gap: 10px;
+        }
+        .actions a {
+          font-size: 0.86rem;
+        }
+        .pair {
+          gap: 6px;
+        }
+        .pair .button {
+          font-size: 0.8rem;
+          padding-inline: 0.52rem;
+        }
+      }
+      @media print {
+        .nav,
+        figure,
+        .actions,
+        .resources,
+        footer,
+        form,
+        .heading a {
+          display: none;
+        }
+        body,
+        header,
+        .banner,
+        .steps,
+        .button,
+        .box,
+        label span,
+        label input:checked + span {
+          color: black;
+          background: white;
+        }
+        label:not(:has(:checked)) {
+          display: none;
+        }
+        .heading-text {
+          padding: 0;
+          max-width: none;
+        }
+        .heading-text .kicker,
+        .heading-text p,
+        .button .weight {
+          color: black;
+        }
+        .banner {
+          padding-top: 0;
+          min-height: 0;
+        }
+        h1 {
+          font-size: 1.6rem;
+        }
+        .steps {
+          break-inside: avoid;
+        }
+        .packages {
+          display: block;
+        }
+        .card {
+          break-inside: avoid;
+          border: none;
+        }
+        .button {
+          padding: 0;
+        }
+        .inner {
+          padding: 0 0 12px;
+        }
+        section {
+          margin-top: 12px;
+        }
+        details > * {
+          display: block;
+        }
+      }
+      dialog {
+        width: min(440px, 91vw);
+        border: 0;
+        border-radius: 20px;
+        padding: 24px;
+        background: var(--paper);
+        color: var(--navy);
+      }
+      dialog::backdrop {
+        background: #001b33ba;
+      }
+      dialog p {
+        margin: 10px 0;
+      }
+      dialog textarea {
+        width: 100%;
+        font:
+          14px/1.5 ui-monospace,
+          monospace;
+        resize: vertical;
+        padding: 10px;
+        overflow-wrap: anywhere;
+        border-radius: 8px;
+      }
+      dialog form {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .button[role='button'],
+      dialog button {
+        cursor: pointer;
+      }
+      dialog button {
+        font: inherit;
+        font-weight: 700;
+        padding: 6px 14px;
+        border: 0;
+        border-radius: 10px;
+        color: white;
+        background: var(--sea);
+      }
+      dialog button:focus-visible,
+      .button[role='button']:focus-visible {
+        outline: 3px solid #e59320;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body id="top">
+    <header>
+      <div class="wrap nav">
+        <div class="brand">
+          <svg
+            viewBox="0 0 40 40"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m12 10 8-7 8 7Zm3 0-2 17h14l-2-17M14 15h12m-12 7 12-6M4 8l5 2m27-2-5 2M5 15h4m22 0h4" />
+            <path stroke="#82eddf" d="M3 31q4-4 8 0t9 0 9 0 8 0M7 36q4-4 8 0t9 0 9 0" />
+          </svg>
+          TIDEWATCH ATOLL
+        </div>
+        <span class="tag">Playtest <b>v$VERSION</b></span>
+      </div>
+      <div class="banner">
+        <div class="wrap">
+          <div class="heading-text">
+            <div class="kicker">THE STATIC SEA / 03</div>
+            <h1>Tidewatch Atoll</h1>
+            <p>A storm could be coming.<br />Trust the forecast or look for another clue?</p>
+            <div class="actions">
+              <a href="classroom/$VERSION/teacher-kit/Start%20here.html#film"
+                ><span class="play" aria-hidden="true">▶</span> Voice lesson 2:15</a
+              >
+              <a href="showcase/Tidewatch-preview.mp4">Gameplay 0:50</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="steps">
+        <div class="wrap row">
+          <div class="local">
+            <h2>Try it on this Mac</h2>
+            <a href="classroom/$VERSION/teacher-kit/manual.html">Teacher guide ↗</a>
+          </div>
+          <ol>
+            <li>
+              <span class="num">1</span>
+              <div>
+                <b>Open the project</b>
+                <p>In tidewatch, double-click<br /><strong>Play Classroom.command</strong></p>
+              </div>
+            </li>
+            <li>
+              <span class="num">2</span>
+              <div>
+                <b>Pick 01 Wind Gap</b>
+                <p>Use Guest and one seat. Choose Start voice and allow the mic.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num">3</span>
+              <div>
+                <b>Speak on green</b>
+                <p>Make a prediction. In the experiment, say “Sky only.”</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <div class="wrap">
+        <section id="download">
+          <div class="heading">
+            <div>
+              <h2>Take it to class</h2>
+              <p class="small">
+                Choose the computer and the way you want to play. Copy one ZIP and unpack it in full.
+              </p>
+            </div>
+            <a href="$SUMS" download>All checksums ↓</a>
+          </div>
+          <fieldset>
+            <legend>Choose the classroom computer</legend>
+            <label
+              ><input type="radio" name="platform" value="macOS-AppleSilicon" checked /><span
+                >Mac · Apple silicon</span
+              ></label
+            >
+            <label><input type="radio" name="platform" value="Windows-x64" /><span>Windows x64</span></label>
+            <label><input type="radio" name="platform" value="Linux-x64" /><span>Linux x64</span></label>
+            <label><input type="radio" name="platform" value="Linux-ARM64" /><span>Linux ARM64</span></label>
+          </fieldset>
+          <noscript
+            >Turn on JavaScript to choose a platform or look for the classroom and release folders beside this
+            file.</noscript
+          >
+          <div class="packages">
+            <article class="card">
+              <figure>
+                <img
+                  src="classroom/$VERSION/teacher-kit/media/wind-1.png"
+                  alt="The Wind Gap experiment narrows the log by matching both clues"
+                />
+                <figcaption>MIC / 1–10 SEATS</figcaption>
+              </figure>
+              <div class="inner">
+                <h3>Voice classroom</h3>
+                <p>
+                  Take turns speaking English. Change an experiment, steer by voice and explain a new case.
+                  Return the next day for review.
+                </p>
+                <a class="button" id="classroom" download>Save classroom <span class="weight"></span></a>
+                <details>
+                  <summary>Filename and SHA-256</summary>
+                  <code></code><code></code>
+                </details>
+              </div>
+            </article>
+            <article class="card">
+              <figure>
+                <img src="showcase/screens/01-pilot.png" alt="A boat approaches a life ring" />
+                <figcaption>BUTTONS / 1–10 SEATS</figcaption>
+              </figure>
+              <div class="inner">
+                <h3>Standard game</h3>
+                <p>
+                  Steer through the story, Free sail or Storm run. Hear Pixel without a microphone. On this
+                  Mac, open Play Tidewatch.command.
+                </p>
+                <a class="button" id="desktop" download>Save game <span class="weight"></span></a>
+                <details>
+                  <summary>Filename and SHA-256</summary>
+                  <code></code><code></code>
+                </details>
+              </div>
+            </article>
+          </div>
+          <p class="note">
+            <span id="detail" role="status"></span> The offline classroom runs in a local browser. We
+            recommend a current version of Chrome. All lessons are in English. This playtest has yet to ship
+            on Steam.
+          </p>
+        </section>
+        <section class="resources" aria-label="Teacher and development resources">
+          <article class="box">
+            <div class="kicker">TEACHER KIT / FOUR ISLANDS</div>
+            <h2>Can they use it tomorrow?</h2>
+            <p>
+              Teach one idea at a time. Listen for a reason before giving a hint. A day later, ask for an
+              example from outside the game.
+            </p>
+            <div class="links">
+              <a href="classroom/$VERSION/teacher-kit/Start%20here.html#try">Plan a lesson ↗</a>
+              <a href="classroom/$VERSION/teacher-kit/Tidewatch-classroom.pdf">Print handouts</a>
+              <a href="classroom/$VERSION/teacher-kit/Tidewatch-review.html">Record observations</a>
+            </div>
+          </article>
+          <div>
+            <article class="pair">
+              <div>
+                <h3>Teacher kit</h3>
+                <p class="small">
+                  Two English films, eight experiments, a guide and a review sheet. Unzip and open Start
+                  here.html.
+                </p>
+              </div>
+              <a class="button" id="materials" download>Teacher ZIP <span class="weight"></span></a>
+            </article>
+            <article class="pair">
+              <div>
+                <h3>Web game</h3>
+                <p class="small">
+                  Host locally over HTTP. Play with buttons. Progress stays in this browser for this site.
+                </p>
+              </div>
+              <a class="button" id="web" download>Web ZIP <span class="weight"></span></a>
+            </article>
+            <article class="pair">
+              <div>
+                <h3>Store artwork</h3>
+                <p class="small">
+                  Two gameplay cuts, nine game screenshots and eight store and library images.
+                </p>
+              </div>
+              <a class="button" id="press" download>Press ZIP <span class="weight"></span></a>
+            </article>
+          </div>
+        </section>
+        <footer class="small">
+          <span>Offline playtest. An adult starts the mic and checks the answers in person.</span>
+          <a href="#top">Back to top ↑</a>
+        </footer>
+      </div>
+    </main>
+    <dialog id="location" aria-labelledby="pathTitle" aria-describedby="pathHelp">
+      <h2 id="pathTitle">Locate your ZIP</h2>
+      <p id="pathHelp">
+        The archive is already on this computer. Copy its path. In Finder press ⇧⌘G, paste the path and press
+        Return. Copy the ZIP to your destination.
+      </p>
+      <textarea readonly id="localPath" aria-label="Local file path" rows="4"></textarea>
+      <form method="dialog">
+        <button type="button" id="selectPath">Select path</button>
+        <button value="close">Done</button>
+      </form>
+    </dialog>
+    <script type="application/json" id="files">
+      $RELEASE_FILES
+    </script>
+    <script>
+      const { editions, extras } = JSON.parse(document.getElementById('files').textContent);
+      const launch = {
+        'macOS-AppleSilicon':
+          'On an Apple silicon Mac, open Tidewatch Classroom.app. The local build has an ad hoc signature and awaits notarization.',
+        'Windows-x64':
+          'On Windows x64, open Tidewatch Classroom.cmd and keep the launcher open. This build is unsigned.',
+        'Linux-x64': 'On Linux x64, run Tidewatch Classroom.sh with Python 3.9 or later.',
+        'Linux-ARM64': 'On Linux ARM64, run Tidewatch Classroom.sh with Python 3.9 or later.',
+      };
+      // Safari may ignore download on a file URL and try to render a large archive.
+      // Remove the navigation target entirely so middle-click and open-in-tab
+      // cannot trigger that path either. Keep native saves on other browsers.
+      const finder =
+        location.protocol === 'file:' &&
+        (navigator.vendor.startsWith('Apple') ||
+          (/AppleWebKit/i.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent)));
+      const chooser = document.getElementById('location');
+      const field = document.getElementById('localPath');
+      const selectPath = () => {
+        field.focus();
+        field.select();
+      };
+      document.getElementById('selectPath').onclick = selectPath;
+      function assign(id, file) {
+        const target = document.getElementById(id);
+        const source = new URL(file.href, location.href);
+        target.download = file.href.split('/').at(-1);
+        if (finder) {
+          target.setAttribute('role', 'button');
+          target.tabIndex = 0;
+          target.setAttribute('aria-haspopup', 'dialog');
+          target.setAttribute('aria-label', 'Locate ' + target.download);
+          target.dataset.archive = source.href;
+          target.firstChild.textContent = 'Locate ZIP ';
+          target.onclick = () => {
+            field.value = decodeURIComponent(source.pathname);
+            chooser.showModal();
+            selectPath();
+          };
+          target.onkeydown = (e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+              e.preventDefault();
+              if (!e.repeat) target.click();
+            }
+          };
+        } else {
+          target.href = file.href;
+        }
+        target.querySelector('.weight').textContent = file.size;
+        const [name, hash] = target.parentElement.querySelectorAll('code');
+        if (name) {
+          name.textContent = target.download;
+          hash.textContent = file.sha;
+        }
+      }
+      function refresh() {
+        const platform = document.querySelector('input[name="platform"]:checked').value;
+        const [room, game] = editions[platform];
+        assign('classroom', room);
+        assign('desktop', game);
+        document.getElementById('detail').textContent = launch[platform];
+      }
+      for (const [id, file] of Object.entries(extras)) assign(id, file);
+      document.querySelector('fieldset').addEventListener('change', refresh);
+      window.addEventListener('pageshow', refresh);
+      refresh();
+    </script>
+  </body>
+</html>

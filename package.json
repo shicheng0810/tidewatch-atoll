@@ -1,0 +1,35 @@
+{
+  "name": "tidewatch-atoll-qa",
+  "private": true,
+  "version": "0.5.0",
+  "description": "Build-time verification, no runtime dependencies.",
+  "scripts": {
+    "test": "bash tools/test.sh",
+    "test:extended": "bash tools/test.sh extended",
+    "test:endurance": "bash tools/test.sh endurance",
+    "test:package": "bash tools/test.sh package",
+    "test:web": "node tests/web.mjs",
+    "test:radio": "bash tools/test_radio.sh fast",
+    "test:radio-speech": "bash tools/test_radio.sh speech",
+    "test:radio-story": "bash tools/test_radio.sh story",
+    "test:radio-hour": "bash tools/test_radio.sh hour",
+    "test:radio-package": "bash tools/test_radio.sh portable",
+    "test:pace": "python3 -B tests/speech_fixtures.py && node tests/pace.mjs",
+    "test:review": "node tests/review.mjs",
+    "test:teacher": "node tests/teacher_kit.mjs",
+    "delivery": "python3.12 -B tools/delivery.py",
+    "test:english": "python3 -B tests/english.py",
+    "test:delivery": "python3.12 -B tools/delivery.py --check && python3 -B tests/english.py --release && node tests/delivery.mjs",
+    "test:recovery": "node tests/recovery.mjs",
+    "test:term": "node tests/course_voice.mjs",
+    "test:class": "node tests/classroom.mjs",
+    "test:long": "DURATION=3610 node tests/classroom.mjs",
+    "check:style": "prettier --check tests/*.mjs tools/*.mjs 'radio/*.{css,html,js}' 'output/teacher/*.html' tools/teacher_index.html tools/class_words.html tools/class_words.json tools/start.html tests/fixtures/lesson_phrases.json package.json",
+    "build": "bash tools/build.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1",
+    "pngjs": "7.0.0",
+    "prettier": "3.6.2"
+  }
+}

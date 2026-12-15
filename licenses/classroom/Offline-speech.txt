@@ -1,0 +1,31 @@
+Tidewatch Classroom / additional notices
+
+Speech recognition runs on this computer. The classroom packages include
+a local listener built with whisper.cpp v1.9.6 and the following data files.
+The MIT notices are supplied alongside this file.
+
+whisper.cpp and ggml
+https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6
+The listener builds use local modifications to read the silence probability
+for the current prompt and to run two decoding passes on one short utterance.
+The first pass always supplies new samples. The Mac fallback CLI performs
+one independent invocation per turn.
+
+Whisper by OpenAI
+https://github.com/openai/whisper
+Converted base.en model for English speech
+https://huggingface.co/ggerganov/whisper.cpp/tree/5359861c739e955e79d9a303bcbc70fb988958b1
+
+Silero VAD by the Silero Team
+https://github.com/snakers4/silero-vad
+Converted v6.2.0 model
+https://huggingface.co/ggml-org/whisper-vad/tree/9ffd54a1e1ee413ddf265af9913beaf518d1639b
+
+The Windows edition includes the CPython 3.13.14 embeddable runtime for
+64-bit Windows. Its search path file was configured for this application.
+Its license and additional component notices are in runtime/LICENSE.txt.
+https://www.python.org/downloads/release/python-31314/
+
+The Mac edition includes a Python runtime and the PyInstaller bootloader.
+See the notices in Contents/Resources/licenses. The Linux editions use the
+system installation of Python. No additional Python modules are needed.

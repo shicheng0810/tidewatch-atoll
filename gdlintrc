@@ -1,0 +1,6 @@
+# Long strings in the English script stay in one literal for editing.
+max-line-length: 165
+# The root scene exposes input, focus, persistence and lifecycle hooks.
+max-public-methods: 30
+# Event routing uses guard clauses to prevent fall-through to menu shortcuts.
+max-returns: 9

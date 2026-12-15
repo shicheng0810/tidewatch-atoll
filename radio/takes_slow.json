@@ -1,0 +1,26 @@
+{
+  "again_thin": 7,
+  "coach_twins": 1,
+  "ice": [
+    null,
+    0,
+    0
+  ],
+  "island_peers": 10,
+  "island_thin_one": [
+    0,
+    null
+  ],
+  "island_thin_two": 10,
+  "island_twins_one": 10,
+  "lesson_ask": 7,
+  "lesson_home": 1,
+  "lesson_stake": 3,
+  "seat_eight": 7,
+  "transfer_twins": [
+    null,
+    0,
+    0
+  ],
+  "voice_action": 2
+}

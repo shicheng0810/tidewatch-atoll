@@ -1,0 +1,6 @@
+﻿Group,Seat,Time,Island,Session,First choice,First hint,New choice,New reason,New hint,Retry choice,Retry reason,Retry hint,Review island,Review gap hours,Review choice,Review reason,Review hint
+B-5,1,2025-05-01T16:00:00.000Z,Twin Beacons,Lesson,Match,No,Match,Match,No,—,—,—,—,—,—,—,—
+B-5,2,2025-05-01T16:00:00.000Z,Twin Beacons,Lesson,Check,No,Match,Check,No,Match,Match,No,—,—,—,—,—
+B-5,3,2025-05-01T16:00:00.000Z,Twin Beacons,Lesson,Check,No,Match,Match,Yes,Match,Match,No,—,—,—,—,—
+B-5,4,2025-05-01T16:00:00.000Z,Twin Beacons,Lesson,Check,No,Unsure,Unsure,No,Unsure,Unsure,No,—,—,—,—,—
+B-5,5,2025-05-01T16:00:00.000Z,Twin Beacons,Lesson,Check,No,Check,Match,No,Match,Match,No,—,—,—,—,—

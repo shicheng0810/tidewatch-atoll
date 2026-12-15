@@ -1,0 +1,106 @@
+THE STATIC SEA
+Tidewatch Atoll   /   0.5.0   /   Local playtest
+
+Bring oil home to the lighthouse. Help Pixel make weather forecasts from
+Marrow’s log, try them at sea and challenge GLOSS on the same weather.
+
+START HERE
+
+Choose Pixel radio to play with a talking guide. Use Solo radio or Crew
+radio for a three-trip experiment. Compare the wind, sky and cargo at two
+landings. Then try a new case. Guided solo and Guided crew take Pixel
+through the full story. Try Ask Pixel or F2 for a clue, another example
+or quiet time. With Pixel’s voice on, try Repeat slowly to hear a second
+reading. Synthetic English speech is optional. Captions stay on.
+
+This standard game accepts buttons or a controller. For spoken answers,
+island lessons and anonymous seat reports use the separate offline
+Tidewatch Classroom package and its TEACHER.md guide.
+
+Free sail is the shortest way to learn the controls. Choose Solo sail, set
+sail and find four records. Match both the wind and the sky. Try a forecast,
+then compare it with Pixel’s original call on twenty new days.
+
+Solo voyage and Crew voyage tell the whole story. Start with either one.
+Reading has no time limit. You can stop at a result and come back later.
+Storm run gives you three short arcade challenges on a new route.
+The Boatyard lets you turn the boat, preview six looks and equip one.
+Finishing activities earns new looks. A perfect score is never required.
+
+ON THIS COMPUTER
+
+macOS       Open Tidewatch Atoll.app. This local build has an ad hoc
+            signature. It has no Apple Developer ID or notarization.
+Windows     Extract the whole ZIP and run TidewatchAtoll.exe. Keep its
+            neighbouring .pck file. This playtest is unsigned.
+Linux       Extract the archive and launch the executable for your CPU.
+            Keep the .pck alongside it. Use a graphical desktop.
+Web         Serve the extracted folder over HTTP, including the .wasm,
+            .js and .pck files. Local example for Python 3 users
+
+            python3 -m http.server 8273 --bind 127.0.0.1
+
+            Visit http://127.0.0.1:8273/ in a WebGL 2 browser.
+            Keep the same browser profile, address and port for saves.
+            Reloading requires access to the web files again.
+
+ONE PLAYER
+
+Choose with the mouse or use Space to cycle and Enter to confirm. Number
+keys pick an option. Click days to mark them. + and - adjust a number
+instead. Use the book for the weather log and the pause icon to take a break.
+
+At sea, use up and down or click a lane. Jump rocks with Space. For a high
+ring, jump when the halo turns gold. On signal and ice-wind runs the boat
+steers itself. Press only for a match during the gold ring.
+
+In Free sail use arrows or WASD. Click a buoy or press 1, 2 or 3 to follow
+a route. Steering takes over. Space gives you a burst of speed.
+
+A compatible gamepad uses the D-pad, A to select, B to go back and Start
+to pause. X and Y adjust counts. RB checks a count. In Free sail use the
+left stick to steer or D-pad left, up and right for A, B and C. Press A to
+boost. In the Boatyard, drag the boat or turn it with Q and E or LB and RB.
+
+A CREW ON ONE SCREEN
+
+Give each player a different key or USB button. For five players try Q, Y,
+P, Space and Z. Add M, A, L, 1 and 2 for ten. Join in seat order.
+Test together shows how many buttons can register at once. Then choose
+Check buttons or press Enter. Everyone presses once more to set sail.
+
+Tap to change your own answer. On a count, the first tap sets zero.
+Once everyone has a choice, let go for two seconds. In Settings, Manual
+lock-in waits for an adult to press Enter or click Lock in. Everyone presses
+when ready to read on or start an action leg.
+
+Esc pauses. Pair again changes the buttons. Park mouse is optional on the
+desktop. Esc releases it. The game never disables system shortcuts.
+F11 toggles fullscreen on supported desktops. Slower sailing gives more
+time at sea. Turn Motion off for gentler effects. Turn Shadows + AA off
+for lighter rendering.
+
+SAVES AND REPORTS
+
+One solo voyage and four crew voyages are stored separately on this device.
+Other crews opens the crew list after the first class. Choose the right
+number before starting a new voyage. New voyage replaces that slot after
+confirmation. Keep one copy of the game open at a time.
+
+Each settled answer or result saves automatically. An unfinished action leg
+starts again on return. Free sail, Storm run and the cargo lab end when you
+leave them. They do not replace either kind of story save. Paint, settings
+and the best solo run are shared on the device.
+
+After the lighthouse, open Crew report. Try the cargo lab to set three
+packing rules. Replay your six trips and compare both plans on 60 test
+days. Repack keeps the same weather. Fresh days draws a new set.
+
+There are no accounts, analytics, microphone, camera or online AI calls.
+An anonymous voyage stores game choices by seat. Clearing browser site
+data can erase a web save. Keep the game open if a write fails, restore
+disk access and choose Retry save.
+
+See CLASSROOM.md for lesson plans, setup tips and teacher questions.
+Godot, synthetic voice and font notices are in licenses, inside the application resources
+on macOS. This is a local playtest build with no Steam integration.

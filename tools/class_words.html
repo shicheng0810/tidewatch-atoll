@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Tidewatch · Ask about a word</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --navy: #0b3146;
+        --ink: #183d50;
+        --teal: #006958;
+        --line: #bddad1;
+        --mint: #d9f6eb;
+        --cream: #fafaf2;
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font:
+          17px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
+      }
+      header {
+        background: var(--navy);
+        color: #f3fffb;
+        border-bottom: 4px solid #f0c460;
+      }
+      .wrap {
+        max-width: 1140px;
+        margin: auto;
+        padding-inline: clamp(16px, 4vw, 48px);
+      }
+      a {
+        color: var(--teal);
+        text-underline-offset: 0.23em;
+        font-weight: 650;
+      }
+      nav,
+      .row,
+      .hero,
+      .turn,
+      .cue,
+      .selection {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      nav {
+        padding: 16px 0;
+        flex-wrap: wrap;
+        gap: 8px 21px;
+        border-bottom: 1px solid #447083;
+        font-size: 0.95rem;
+      }
+      nav a {
+        color: #c8f9eb;
+      }
+      nav a:first-child,
+      .row > span {
+        margin-right: auto;
+      }
+      .hero {
+        justify-content: space-between;
+        padding: 24px 0 30px;
+      }
+      .hero svg {
+        max-width: 225px;
+        width: 24%;
+        flex-shrink: 0;
+      }
+      small,
+      .eyebrow,
+      .role {
+        display: block;
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 750;
+      }
+      small {
+        color: #ffdc86;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(1.9rem, 5.2vw, 3.14rem);
+        line-height: 1.16;
+        letter-spacing: -0.032em;
+        margin: 6px 0 12px;
+      }
+      .hero p {
+        max-width: 670px;
+        color: #cfe4ec;
+      }
+      button,
+      select {
+        font: inherit;
+        font-weight: 650;
+        border-radius: 12px;
+        padding: 10px 16px;
+        color: var(--teal);
+        background: white;
+        border: 1px solid #91bcb3;
+        cursor: pointer;
+        min-height: 46px;
+      }
+      select {
+        width: 100%;
+        min-width: 0;
+        font-size: 1.15rem;
+        flex: 1;
+        min-height: 50px;
+      }
+      :focus-visible {
+        outline: 3px solid #047ec2;
+        outline-offset: 3px;
+      }
+      nav :focus-visible {
+        outline-color: #ffda76;
+      }
+      button:hover {
+        border-color: var(--teal);
+        background: #eafaf4;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      .row {
+        justify-content: space-between;
+        color: #3c6170;
+        font-size: 0.95rem;
+      }
+      .tempo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+      .tempo p {
+        font-size: 0.94rem;
+        color: #315865;
+        margin: 0;
+      }
+      .tempo fieldset {
+        display: flex;
+        gap: 3px;
+        border: 1px solid #9dc4bd;
+        background: white;
+        border-radius: 13px;
+        margin: 0;
+        padding: 3px;
+      }
+      .tempo label {
+        position: relative;
+        cursor: pointer;
+      }
+      .tempo input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        margin: 0;
+      }
+      .tempo span {
+        display: block;
+        color: var(--teal);
+        font-weight: 650;
+        padding: 9px 14px;
+        border-radius: 10px;
+      }
+      .tempo input:checked + span {
+        color: #fff;
+        background: var(--teal);
+      }
+      .tempo input:focus-visible + span {
+        outline: 3px solid #047ec2;
+        outline-offset: 2px;
+      }
+      .selection {
+        padding: 11px 0 12px;
+        gap: 12px;
+      }
+      #prev,
+      #next {
+        font-size: 1.4rem;
+        line-height: 1;
+        min-height: 50px;
+      }
+      main {
+        padding-top: 25px;
+      }
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: white;
+        overflow: hidden;
+        box-shadow: 0 5px 0 #1c52600c;
+      }
+      .turn {
+        align-items: flex-start;
+        gap: 16px;
+        padding: 22px clamp(16px, 3vw, 32px);
+      }
+      .turn:nth-child(even) {
+        background: #eaf7f2;
+        border-top: 1px solid var(--line);
+      }
+      .turn:nth-child(3) {
+        border-top: 1px solid var(--line);
+      }
+      .speaker {
+        flex: 0 0 86px;
+        padding-top: 5px;
+      }
+      .role {
+        letter-spacing: 0.065em;
+        color: #38596a;
+      }
+      .turn:nth-child(even) .role {
+        color: var(--teal);
+      }
+      h2,
+      h3 {
+        font-size: 1.28rem;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+      }
+      .cue {
+        flex: 1;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+      }
+      .cue p {
+        font-size: 1.18rem;
+        line-height: 1.6;
+        max-width: 665px;
+        min-width: 0;
+      }
+      .listen {
+        background: var(--teal);
+        color: white;
+        border: 0;
+        font-size: 0.94rem;
+        flex-shrink: 0;
+        min-width: 108px;
+      }
+      .listen:hover,
+      .listen[aria-pressed='true'] {
+        background: #0b4550;
+        color: #fff;
+      }
+      .listen[aria-pressed='true'] {
+        outline: 3px solid #e2b044;
+        outline-offset: 2px;
+      }
+      h3 {
+        font-weight: 600;
+      }
+      .bottom {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        margin: 34px 0;
+        border-top: 1px solid var(--line);
+        padding-top: 26px;
+      }
+      .bottom h2 {
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+      }
+      .bottom p {
+        font-size: 1rem;
+        color: #355765;
+      }
+      .bottom a {
+        display: inline-block;
+        margin: 8px 10px 0 0;
+      }
+      #all {
+        margin: 20px 0 44px;
+      }
+      #all h2 {
+        margin: 28px 0 15px;
+      }
+      .set {
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+      }
+      .set b {
+        font-size: 1rem;
+        display: block;
+        color: #305463;
+      }
+      .set button {
+        font-size: 0.96rem;
+        margin: 8px 7px 0 0;
+      }
+      .set button[aria-current='true'] {
+        background: var(--navy);
+        color: white;
+        border-color: var(--navy);
+      }
+      #note {
+        font-size: 0.97rem;
+        color: #345766;
+        margin-top: 15px;
+        min-height: 1.5em;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding-block: 18px 36px;
+        font-size: 0.9rem;
+      }
+      #print {
+        display: none;
+      }
+      @media (max-width: 770px) {
+        .hero svg {
+          display: none;
+        }
+        .turn {
+          gap: 6px;
+          flex-direction: column;
+        }
+        .speaker {
+          flex: 0 0 auto;
+          padding: 0;
+        }
+        .cue {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .bottom {
+          grid-template-columns: 1fr;
+        }
+        .cue p {
+          font-size: 1.1rem;
+        }
+      }
+      @media (max-width: 500px) {
+        nav,
+        footer {
+          font-size: 0.84rem;
+        }
+        .hero {
+          padding: 18px 0;
+        }
+        .hero p {
+          font-size: 0.96rem;
+        }
+        .row,
+        .eyebrow {
+          font-size: 0.83rem;
+        }
+        .selection {
+          gap: 7px;
+        }
+        select {
+          font-size: 1rem;
+          padding-inline: 8px;
+        }
+        #prev,
+        #next {
+          min-width: 42px;
+          padding: 9px 10px;
+        }
+        .turn {
+          padding: 15px;
+        }
+        h2,
+        h3 {
+          font-size: 1.12rem;
+        }
+        .cue p {
+          line-height: 1.45;
+        }
+        .set button {
+          margin-right: 5px;
+        }
+      }
+      @media print {
+        header,
+        main,
+        footer {
+          display: none;
+        }
+        #print {
+          display: block;
+          color: #000;
+          font: 10.6pt/1.42 sans-serif;
+        }
+        #print h2 {
+          break-after: avoid;
+          font-size: 15pt;
+          margin-bottom: 6pt;
+        }
+        #print h3 {
+          font-size: 11.5pt;
+        }
+        #print section + section {
+          break-before: page;
+        }
+        #print article {
+          break-inside: avoid;
+          border-top: 1px solid #777;
+          padding: 5pt 0;
+        }
+        #print p {
+          margin: 1pt 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav aria-label="Teacher tools">
+          <a href="Start here.html">← Teacher kit</a><a href="plan.html">Lesson plans</a
+          ><a href="manual.html#speech">What to say</a>
+        </nav>
+        <div class="hero">
+          <div>
+            <small>Pixel’s radio · Teacher practice</small>
+            <h1>Ask about a word</h1>
+            <p>
+              Hear how Pixel explains a word in English. Then ask for an example. Try these questions in a
+              lesson when the light is green.
+            </p>
+          </div>
+          <svg viewBox="0 0 235 144" aria-hidden="true">
+            <defs>
+              <linearGradient id="beam">
+                <stop stop-color="#ffdb82" stop-opacity=".05" />
+                <stop offset="1" stop-color="#ffdb82" stop-opacity=".64" />
+              </linearGradient>
+            </defs>
+            <circle cx="163" cy="71" r="64" fill="#215365" />
+            <path d="M165 45L2 4V71L165 55Z" fill="url(#beam)" />
+            <path
+              d="M8 115Q33 105 60 115T112 115T165 115T225 115V127Q188 136 160 128T110 128T46 128L8 125Z"
+              fill="#39848d"
+            />
+            <path d="M122 117L141 96L170 91L197 102L212 117Z" fill="#053444" />
+            <path d="M151 57L176 57L183 108L142 108Z" fill="#fff0cb" />
+            <path d="M149 72L177 63L179 77L146 87ZM144 95L180 84L182 97L143 107Z" fill="#f98462" />
+            <path d="M149 57V42H178V57ZM143 58H184" fill="#ffda76" stroke="#082e40" stroke-width="4" />
+            <path d="M142 41L163 26L184 41Z" fill="#ff9565" />
+            <path d="M163 26V18M164 41V57" stroke="#052c3b" stroke-width="3" />
+            <path d="M154 103V96Q162 86 169 96V108H154Z" fill="#0a4153" />
+            <g fill="none" stroke="#80edd5" stroke-width="3" stroke-linecap="round">
+              <path
+                d="M18 130Q40 124 62 130T106 130T150 130T194 130M193 121Q210 126 229 119M61 100Q75 96 89 100"
+              />
+              <path d="M99 25Q110 13 121 25M78 29Q86 22 94 29" />
+            </g>
+            <path d="M24 80H91L80 92H37Z" fill="#ffcd69" />
+            <path d="M57 32V77H31Z" fill="#fff8e5" />
+            <path d="M62 40V77H85Z" fill="#86e8ce" />
+          </svg>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="row">
+        <label class="eyebrow" for="pick">Lesson word</label><span id="position"></span
+        ><a href="#all">All words ↓</a>
+      </div>
+      <div class="selection">
+        <button id="prev" aria-label="Previous word">←</button
+        ><select id="pick"></select
+        ><button id="next" aria-label="Next word">→</button>
+      </div>
+      <div class="tempo">
+        <p>Try asking “Could you say that more slowly?”</p>
+        <fieldset aria-label="Pixel’s reading speed">
+          <label><input type="radio" name="speed" value="radio" checked /><span>Normal</span></label>
+          <label><input type="radio" name="speed" value="slow" id="slower" /><span>Slower</span></label>
+        </fieldset>
+      </div>
+      <div class="panel" aria-live="polite" aria-atomic="true">
+        <div class="turn">
+          <div class="speaker"><span class="role">Player</span></div>
+          <h2 id="question"></h2>
+        </div>
+        <div class="turn">
+          <div class="speaker"><span class="role">Pixel</span></div>
+          <div class="cue">
+            <p id="definition"></p>
+            <button class="listen" id="define" aria-label="Play the definition" aria-pressed="false">
+              ▶ Listen
+            </button>
+          </div>
+        </div>
+        <div class="turn">
+          <div class="speaker"><span class="role">Player</span></div>
+          <h3>“Can you give me an example?”</h3>
+        </div>
+        <div class="turn">
+          <div class="speaker"><span class="role">Pixel</span></div>
+          <div class="cue">
+            <p id="example"></p>
+            <button class="listen" id="show" aria-label="Play the example" aria-pressed="false">
+              ▶ Listen
+            </button>
+          </div>
+        </div>
+      </div>
+      <audio id="player" preload="none"></audio>
+      <p id="note" role="status"></p>
+      <div class="bottom">
+        <div>
+          <h2>Keep the same turn</h2>
+          <p>
+            In the game Pixel repeats the current task after each explanation. The same seat can ask a
+            follow-up or answer. Say “Repeat the question” to hear just the task.
+          </p>
+        </div>
+        <div>
+          <h2>Check the idea again</h2>
+          <p>
+            Word help during a check counts as support. Try a fresh problem later. If only the English word
+            was unfamiliar, note that separately.
+          </p>
+          <a href="Tidewatch-review.html">Open the review form →</a>
+        </div>
+      </div>
+      <section id="all"><h2>All words</h2></section>
+      <footer class="row">
+        <span>Offline · No microphone · Synthetic voice</span><button id="paper">Print word guide</button>
+      </footer>
+    </main>
+    <div id="print"></div>
+    <script type="application/json" id="library">
+      { "placeholder": true }
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const groups = JSON.parse($('library').textContent);
+      const list = groups.flatMap((g) => g.words);
+      const pick = $('pick'),
+        player = $('player');
+      function add(parent, tag, text = '') {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        parent.append(node);
+        return node;
+      }
+      const links = new Map();
+      for (const group of groups) {
+        const section = add($('all'), 'div');
+        section.className = 'set';
+        add(section, 'b', group.name);
+        const opt = add(pick, 'optgroup');
+        opt.label = group.name;
+        const page = add($('print'), 'section');
+        add(page, 'h2', 'Tidewatch · ' + group.name);
+        for (const line of group.words) {
+          const option = add(opt, 'option', line.label);
+          option.value = line.id;
+          const link = add(section, 'button', line.label);
+          links.set(line.id, link);
+          link.onclick = () => {
+            select(line.id);
+            pick.focus();
+            pick.scrollIntoView({ block: 'center' });
+          };
+          const item = add(page, 'article');
+          add(item, 'h3', line.question);
+          add(item, 'p', line.definition);
+          add(item, 'p', 'Example · ' + line.example);
+        }
+      }
+      const status = 'Hear a teaching line. In class, wait for Pixel to finish before answering.';
+      let running,
+        turn = 0;
+      function stop(message = status) {
+        turn++;
+        player.pause();
+        if (running) {
+          running.textContent = '▶ Listen';
+          running.setAttribute('aria-pressed', 'false');
+          running = null;
+        }
+        $('note').textContent = message;
+      }
+      function select(id) {
+        stop();
+        pick.value = id;
+        const item = list[pick.selectedIndex];
+        $('question').textContent = '“' + item.question + '”';
+        $('definition').textContent = item.definition;
+        $('example').textContent = item.example;
+        $('position').textContent = String(pick.selectedIndex + 1) + ' of ' + list.length;
+        for (const [name, button] of links)
+          button.setAttribute('aria-current', name === id ? 'true' : 'false');
+      }
+      function shift(step) {
+        select(list[(pick.selectedIndex + list.length + step) % list.length].id);
+      }
+      pick.onchange = () => select(pick.value);
+      document.querySelector('.tempo fieldset').onchange = () => {
+        const active = running;
+        stop();
+        if (active) active.click();
+      };
+      $('prev').onclick = () => shift(-1);
+      $('next').onclick = () => shift(1);
+      $('paper').onclick = () => {
+        stop();
+        window.print();
+      };
+      window.addEventListener('pagehide', () => stop());
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+      });
+      player.onended = () => {
+        if (player.ended) stop();
+      };
+      for (const [id, prefix, label] of [
+        ['define', 'word', 'definition'],
+        ['show', 'example', 'example'],
+      ]) {
+        const button = $(id);
+        button.onclick = async () => {
+          const same = running === button;
+          stop();
+          if (same) return;
+          const shot = turn;
+          running = button;
+          button.textContent = '■ Stop';
+          button.setAttribute('aria-pressed', 'true');
+          $('note').textContent = 'Playing the ' + label + ' for “' + list[pick.selectedIndex].label + '”.';
+          player.src = 'media/' + ($('slower').checked ? 'slow_' : '') + prefix + '_' + pick.value + '.m4a';
+          try {
+            await player.play();
+          } catch {
+            if (turn === shot)
+              stop(
+                'Can’t play the audio. Keep the media folder next to this page. You can still read both lines.',
+              );
+          }
+        };
+      }
+      select('likely');
+    </script>
+  </body>
+</html>

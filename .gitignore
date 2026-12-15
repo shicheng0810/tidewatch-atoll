@@ -1,0 +1,15 @@
+.DS_Store
+.cache/
+.godot/
+build/
+*.log
+__pycache__/
+*.pyc
+*.tmp
+export_credentials.cfg
+.env
+node_modules/
+tmp/
+output/
+*.zip
+game/.godot/

@@ -1,0 +1,66 @@
+[
+  [
+    "Making predictions",
+    [
+      ["forecast", "Forecast", "What's a forecast?"],
+      ["guess", "Guess", "Is a prediction just a guess?"],
+      ["likely", "Likely", "What does likely mean?"],
+      ["equal", "Equally likely", "What does equally likely mean?"],
+      ["certain", "Certain", "What does certain mean?"],
+      ["outcome", "Outcome", "What is an outcome?"]
+    ]
+  ],
+  [
+    "Thinking about chance",
+    [
+      ["probability", "Probability", "What is probability?"],
+      ["percent", "Percent", "What does percent mean?"],
+      ["frequency", "Frequency", "Does thirty percent mean exactly three nights?"],
+      ["estimate", "Estimate", "What is an estimate?"],
+      ["sample", "Sample", "What is a sample?"],
+      ["size", "Sample size", "What is sample size?"]
+    ]
+  ],
+  [
+    "Making a case",
+    [
+      ["clue", "Clue", "What's a clue?"],
+      ["match", "Match", "What do you mean by a match?"],
+      ["compare", "Compare", "What does compare mean?"],
+      ["evidence", "Evidence", "What is evidence?"],
+      ["reason", "Reason", "What is a reason?"],
+      ["experiment", "Experiment", "What is an experiment?"]
+    ]
+  ],
+  [
+    "Learning from data",
+    [
+      ["log", "Log", "What is a log?"],
+      ["data", "Data", "What is data?"],
+      ["model", "Model", "What is a model?"],
+      ["feature", "Feature", "What is a feature?"],
+      ["training", "Training", "What does training mean?"],
+      ["unknown", "Missing data", "What do you mean by missing data?"]
+    ]
+  ],
+  [
+    "Watching the weather",
+    [
+      ["gusty", "Gusty", "What does gusty mean?"],
+      ["calm", "Calm", "What does calm mean?"],
+      ["icy", "Icy", "What does icy mean?"],
+      ["glow", "Glow", "What does glow mean?"],
+      ["beacon", "Beacon", "What's a beacon?"]
+    ]
+  ],
+  [
+    "On the boat",
+    [
+      ["buoy", "Buoy", "What is a buoy?"],
+      ["cargo", "Cargo", "What is cargo?"],
+      ["deck", "Deck", "What is the deck?"],
+      ["tow", "Tow", "What does tow mean?"],
+      ["risk", "Risk", "What is a risk?"]
+    ]
+  ]
+]

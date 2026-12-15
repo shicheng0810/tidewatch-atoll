@@ -1,0 +1,228 @@
+<section id="studio" data-mode="waiting" aria-label="Pixel’s classroom">
+  <div class="inner">
+    <div id="control">
+      <div id="signal" role="status" aria-live="polite">
+        <div id="ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div><strong id="state">Connecting…</strong><small id="who">Pixel · Offline</small></div>
+      </div>
+      <div id="launch">
+        <label
+          ><select id="course" aria-label="Lesson or voyage">
+            <optgroup label="Island lessons">
+              <option value="unit0">01 Wind Gap</option>
+              <option value="unit1">02 Twin Beacons</option>
+              <option value="unit2">03 Sun Shoal</option>
+              <option value="unit3">04 Ice Reach</option>
+              <option id="recall" value="recall" disabled>Review</option>
+            </optgroup>
+            <optgroup label="More ways to sail">
+              <option value="begin">Three trips</option>
+              <option value="story">Full voyage</option>
+            </optgroup>
+          </select></label
+        >
+        <label id="groupLabel"
+          ><select id="group" aria-label="Class group">
+            <option value="temp">Guest</option>
+            <option value="A">Group A</option>
+            <option value="B">Group B</option>
+            <option value="C">Group C</option>
+            <option value="D">Group D</option>
+          </select></label
+        >
+        <label>Seats<select id="people" aria-label="Number of seats"></select></label>
+        <button id="join" class="call" disabled>Start voice</button>
+        <button id="silent" disabled>Type</button>
+        <button id="showLog" aria-haspopup="dialog" aria-controls="record">Reports</button>
+      </div>
+      <form id="ask" hidden>
+        <input
+          id="question"
+          lang="en"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          name="question"
+          maxlength="220"
+          aria-label="Ask Pixel or give an answer in English"
+          placeholder="Type your answer or question"
+        />
+        <button type="submit" id="send" class="call">Send</button>
+        <button type="button" id="mic" hidden>Mic on</button>
+        <button type="button" id="stop">Mic off</button>
+        <button type="button" id="skip" aria-label="Stop Pixel speaking">Skip</button>
+        <button type="button" id="keys">Exit voice</button>
+      </form>
+      <div id="idle" hidden>Open Pixel radio or keep sailing.</div>
+      <button id="detail" aria-controls="guide" aria-expanded="false" aria-label="Classroom help">
+        Help
+      </button>
+    </div>
+    <div id="sub">
+      <span id="line" aria-live="polite">Take turns speaking English on green. No recordings are saved.</span>
+      <button type="button" id="testAudio" hidden aria-haspopup="dialog" aria-controls="soundCheck">
+        Mic check
+      </button>
+      <span id="network">Offline</span>
+    </div>
+  </div>
+</section>
+<dialog id="soundCheck" aria-labelledby="checkTitle" aria-describedby="checkHelp">
+  <header>
+    <div class="checkBadge">Mic check · <span id="checkLanguage">English</span></div>
+    <h1 id="checkTitle">Try a student’s seat</h1>
+  </header>
+  <p id="checkHelp">
+    Choose “Start check” and allow the microphone. Wait for green, then read the highlighted line. Say one
+    line at a time.
+  </p>
+  <ol id="testSentences">
+    <li><span class="stamp">1</span><b id="sayChoice"></b></li>
+    <li><span class="stamp">2</span><b id="sayHold"></b></li>
+  </ol>
+  <section id="micWatch" data-phase="idle">
+    <div><i aria-hidden="true"></i><strong id="micState" role="status">Mic off</strong></div>
+    <meter
+      min="0"
+      max="1"
+      low=".04"
+      high=".86"
+      optimum=".3"
+      id="energy"
+      aria-label="Microphone level"
+    ></meter>
+    <p id="checkResult" aria-live="polite">Speak at a normal volume. The mic turns off after both lines.</p>
+  </section>
+  <p class="checkPrivacy">
+    This local check never starts a lesson or changes a score. No audio or transcript is saved. Stop at any
+    time.
+  </p>
+  <form method="dialog">
+    <button value="close" id="closeCheck">Back</button>
+    <button type="button" class="call" id="runCheck" autofocus>Start check</button>
+  </form>
+</dialog>
+<dialog id="record" aria-labelledby="logTitle">
+  <header>
+    <h1 id="logTitle">Reports · <span id="groupTitle"></span></h1>
+    <form method="dialog"><button class="call" value="close" autofocus>Back to port</button></form>
+  </header>
+  <p id="storageNote"></p>
+  <div class="routeMap" aria-label="Learning goals">
+    <section><b>01 Wind Gap</b>Match wind and sky.</section>
+    <section><b>02 Twin Beacons</b>Explain why a forecast can miss.</section>
+    <section><b>03 Sun Shoal</b>Compare sample sizes.</section>
+    <section><b>04 Ice Reach</b>Find the missing evidence.</section>
+  </div>
+  <p id="emptyLog">
+    No completed island lessons for this group yet. Each person makes a prediction, takes three trips and
+    explains a new case. Pixel can give an example and a fresh problem if needed.
+  </p>
+  <section id="historyArea" hidden>
+    <label
+      >Lesson
+      <select id="histories"></select
+    ></label>
+    <p id="findings"></p>
+    <div class="tableFrame">
+      <table aria-label="Evidence by seat">
+        <thead>
+          <tr>
+            <th>Seat</th>
+            <th>First pick</th>
+            <th>New pick</th>
+            <th>Reason</th>
+            <th>Help</th>
+            <th>Retry</th>
+            <th>Review</th>
+            <th>Next step</th>
+          </tr>
+        </thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+    <p id="reviewStatus"></p>
+    <p id="nextProbe"></p>
+    <p class="quiet">
+      Retry and review show the choice, then the reason. A dash means no question was asked. “Unsure” includes
+      skipped answers. “Check” means the answer heard did not match the evidence. The first question only
+      checks the choice.
+    </p>
+  </section>
+  <p class="quiet">
+    Reports store seat numbers, times and results, with no names, recordings or transcripts. Keep seats fixed.
+    A shared mic cannot tell who spoke. Confirm answers in person before drawing conclusions.
+  </p>
+  <footer><button id="saveCsv">Export lesson CSV</button><button id="erase">Clear group</button></footer>
+  <div id="eraseCheck" hidden>
+    Clear all history for this group and seat count? You cannot undo this.
+    <button id="eraseCancel">Keep records</button><button id="eraseYes">Clear records</button>
+  </div>
+</dialog>
+<dialog id="consent" aria-labelledby="cloudTitle">
+  <h1 id="cloudTitle">OpenAI voice rehearsal · Adults only</h1>
+  <p id="demoModel"></p>
+  <p>
+    When the light is green, this mode sends your speech and the current task to OpenAI. API charges apply.
+    Pixel uses a mix of live AI speech and recorded synthetic lines.
+  </p>
+  <p>
+    Use your own adult voice and fictional examples. Keep children, bystanders and personal information out of
+    the recording. This computer does not save the recordings. Your API organization’s data settings apply to
+    the service.
+  </p>
+  <p>
+    The rehearsal ends after 10 minutes or 80 responses, whichever comes first. Understanding and speaking may
+    count separately. Mic off stops new capture. Reconnecting requires consent again. Typed play stays local.
+  </p>
+  <form method="dialog">
+    <button id="cancelDemo" value="cancel" autofocus>Back</button>
+    <button id="acceptDemo" class="call" value="start">
+      I’m an adult. I agree to send audio and pay API charges.
+    </button>
+  </form>
+</dialog>
+<dialog id="guide" aria-labelledby="teachTitle">
+  <h1 id="teachTitle">Sail with Pixel</h1>
+  <p id="localGuide">
+    Try “Mic check” from a student’s seat. Choose Wind Gap, set the number of seats and select “Start voice”.
+    Allow the microphone when prompted. Pixel speaks English. Each island has one goal, three trips and a new
+    question to explain.
+  </p>
+  <p id="onlineGuide" hidden>
+    Choose “Rehearse” to read the privacy and billing terms before turning on the microphone. Use only your
+    own adult voice. Use the offline edition for class.
+  </p>
+  <p>
+    Guest reports last until the page closes or reloads. Groups A to D keep reports in this browser by seat
+    count and number. Come back after 24 hours for a new review problem. “Three trips” is a quick experiment.
+    “Full voyage” resumes the story for your crew size.
+  </p>
+  <p>
+    Wait for green. Only the seat shown should speak. Let the boat move, then look for the next turn. A shared
+    mic cannot tell voices apart. The teacher helps everyone take turns.
+  </p>
+  <ol>
+    <li>
+      “I choose number two.” You can also say “I’m not sure” or “Can I have a hint?” Be ready to explain your
+      choice.
+    </li>
+    <li>
+      Ask “What does likely mean?” Then try “Give me an example.” Word help counts as support on a check.
+    </li>
+    <li>Try “Repeat the question more slowly.” This does not change the boat speed.</li>
+    <li>For lanterns, try “Box one”, “Deck three” or “Tow five”.</li>
+    <li>Say “Left”, “Middle” or “Right”, or name the wind and sky.</li>
+    <li>
+      When the boat arrives, tell Pixel what you saw. Ask “Why?” or “Can you say that again?” Try “Let’s try
+      the ice route” in Three trips.
+    </li>
+  </ol>
+  <p>
+    “Pause” keeps the mic on so you can say “Keep going”. Choose “Mic off” to stop listening. Opening help,
+    switching apps or leaving class also stops the mic. You can keep typing. Ask your teacher if you need
+    help.
+  </p>
+  <p id="models"></p>
+  <form method="dialog"><button class="call" value="ok">Back to class</button></form>
+</dialog>
