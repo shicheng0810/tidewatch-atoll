@@ -76,7 +76,7 @@ godot --path game
 ```
 
 Build and test instructions: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
-Prebuilt classroom packages will be published on the Releases page.
+Prebuilt classroom packages for macOS, Windows, and Linux will follow in a later release; v0.5.0 is source-only.
 
 ## Sound
 
